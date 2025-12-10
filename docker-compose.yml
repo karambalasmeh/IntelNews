@@ -1,0 +1,62 @@
+version: '3.8'
+
+services:
+  # 1. Database Service
+  db:
+    image: postgres:15-alpine
+    restart: always
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    env_file:
+      - .env
+
+    ports:
+      - "5434:5432"
+    networks:
+      - intel_net
+
+  # 2. Redis Service (Message Broker)
+  redis:
+    image: redis:7-alpine
+    restart: always
+    networks:
+      - intel_net
+
+  # 3. Backend Service (Django)
+  web:
+    build: ./backend
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - ./backend:/app  # Hot-Reload: أي تعديل بالكود ينعكس فوراً
+    ports:
+      - "8001:8000"
+    env_file:
+      - .env
+    depends_on:
+      - db
+      - redis
+    networks:
+      - intel_net
+
+  # 4. Celery Worker (Background Tasks)
+  celery:
+    build: ./backend
+    # الأمر لتشغيل الـ Worker بدلاً من السيرفر
+    command: celery -A config worker --loglevel=info
+    volumes:
+      - ./backend:/app
+    env_file:
+      - .env
+    depends_on:
+      - web
+      - redis
+    networks:
+      - intel_net
+
+# تعريف الشبكة والـ Volumes
+networks:
+  intel_net:
+    driver: bridge
+
+volumes:
+  postgres_data:

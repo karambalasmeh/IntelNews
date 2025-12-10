@@ -1,0 +1,26 @@
+
+# 1. Environment Variables (Secret Passwords)
+.env
+.env.*
+
+# 2. Python Cache & Compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 3. Database (Local Files)
+db.sqlite3
+*.sqlite3
+postgres_data/
+
+# 4. OS & IDE Files
+.DS_Store
+.vscode/
+.idea/
+Thumbs.db
+
+# 5. Static & Media (User Uploads - Optional)
+# عادة لا نرفع الصور التي يرفعها المستخدمون
+backend/media/
+backend/staticfiles/
+

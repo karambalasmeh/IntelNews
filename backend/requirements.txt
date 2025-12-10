@@ -1,0 +1,17 @@
+# Django Core
+Django==5.0.1
+psycopg2-binary==2.9.9  # Postgres Driver
+gunicorn==21.2.0        # Production Server
+
+# Environment Variables
+python-dotenv==1.0.0
+
+# Celery & Redis
+celery==5.3.6
+redis==5.0.1
+
+# Data Processing (رح نحتاجهم بعدين)
+requests==2.31.0
+beautifulsoup4==4.12.2
+pandas==2.2.0
+nltk==3.8.1
